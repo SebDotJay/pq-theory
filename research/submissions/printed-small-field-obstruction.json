@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: printed s = 1 subspace designs over F_q: m <= q once n >= 2m+2, m <= q-1 once n >= 2m+3 and 3 ∤ q >= 4 (none at m = 4 over F4); both sharp",
+  "claim": "Over the pinned ArkLib definitions CodingTheory.IsSubspaceDesign and LinearCode.alphabetRate (ArkLib 08dd9464), with the printed profile tau r = s*R/(s-r+1) on 1 <= r <= s (1 outside) written at s = 1 exactly as in #5113 and the lemmas of #5251, and with no list-size hypothesis. Root PrintedSmallField.result (Lean 4.36.0, import ArkLib.Data.CodingTheory.ListDecodability.Bounds.SubspaceDesign, no dependencies).\nTheorem. For every finite field F with q elements and every C <= F^n of rate (n-2m)/n that is a printed s = 1 subspace design:\n(i) if n >= 2m+2, then m <= q;\n(ii) if n >= 2m+3, q >= 4 and 3 does not divide q, then m <= q-1.\nBoth bounds are attained: (iii) for every 1 <= m <= q a printed design exists at n = 2m+2 (the doubled projective line), so (i) is sharp for every q and the condition n >= 2m+3 in (ii) cannot be lowered; (iv) over every field with 5 elements an explicit [12,4,8] code is a printed design at (m, n) = (4, 12), so (ii) is attained at (m, q) = (4, 5).\nCorollary: no printed s = 1 design exists at m = 4 over F4 for any n >= 11, so none at n = 12, rate 1/3, whatever its list size. #5251's F4-like fields (characteristic 2, every element 0, 1 or a root of t^2+t+1, not all in {0,1}) are exactly the 4-element fields, so its P fails there. More generally m = q is excluded for q = 4, 5, 7, 8, 11, 13, 16, ... once n >= 2q+3. With credited #4358's 3m <= n (prose, not in the root): every printed s = 1 list-three design needs q >= m, and q >= m+1 when m >= 3 and 3 ∤ q >= 4.\nProof (all formalized). At r = 1 the design bounds the zeros of every nonzero codeword by n-2m, and the rate gives dim C = n-2m = k. Shortening: the codewords vanishing on k-j coordinates contain j independent words; on the other 2m+j coordinates their columns v_i in F^j satisfy Z(x) = #{i : x.v_i = 0} <= j for every x != 0. (i), j = 2: sum_x Z(x) = sum_i #{x : x.v_i = 0} is at least (2m+2)q and at most (2m+2) + 2(q^2-1), so (q-1)(m-q) <= 0. (ii), j = 3, m = q, 2q+3 columns: the first moment excludes a zero column; the second moment (two columns share at least q solutions) gives sum over x != 0 of Z(3-Z) <= 0, so Z is 0 or 3; on a pencil {e1} u {(a,1,b)} that misses every column kernel (it exists for q >= 4) each column vanishes exactly once, so 3 divides 2q+3, i.e. 3 divides q. (iii): the points (0,1) and (1,a_p) of PG(1,q), each twice. (iv): minimum weight 8 by decide +kernel over the 624 nonzero messages, moved to every 5-element field along ZMod 5 = F.",
+  "novelty": "A field-size obstruction for printed s = 1 designs at every (m, n), the first in this lane, and what it settles here: the printed design of rate (n-2m)/n is exactly a linear [n, n-2m, >= 2m] code; shortening it to a 2- or 3-dimensional subcode, first/second-moment counts and a pencil parity give m <= q (n >= 2m+2) and m <= q-1 (n >= 2m+3, 3 ∤ q >= 4), both attained. Known mathematics, credited: for codes these are de Boer's almost-MDS bounds (1996: d <= 2q for k >= 2, from Griesmer 1960; n <= 2q+k-2 for k >= 3 and q > 3, which also covers powers of 3) and maximal-arc divisibility; no [12,4,8]_4 code exists (Greenough-Hill 1994). New to this repository: their derivation from the pinned IsSubspaceDesign, the attaining designs and the lane consequences.\nGaps, verbatim. #5251: 'The F4-like and F5-like cases are explicitly left open': the F4 half is settled (no design at all over F4 at m = 4, n >= 11, so no list-three design); F5 is not settled by this method. #5251: 'no other lengths': (i) and (ii) hold at every n. #4590: 'may not be tight for general (q,s,m)': at s = 1 the field needs m elements, and m+1 once n >= 2m+3 and 3 ∤ q >= 4, both attained; sphere packing admits F3, F4 at (4, 12) and F5 at (5, 13). Our #5113: 'small finite fields stay open here': these are necessary field sizes.\nOverlap, stated plainly: earlier small-field impossibilities fix m (#4758: F2 at m = 2, by sphere packing; #5023: F2 at (3, 9); #5251: F2, F3 at (4, 12)). #5023 and #5251 state theirs for list-three designs, but their weight and moment counts do not use the list condition; the same kind of count on a shortened subcode gives them as the q = 2, 3 cases of (i). The pencil parity has no lane precedent. Our open #5253 (q >= 2^(sn+4)) does not overlap.\nSearch 2027-01-02 (all PR states, newest 40 to #5266): no field-size obstruction for printed designs.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5251 (credited): printed list-three designs at m = 4, n = 12 in characteristics 2, 3, 5; impossible over F2 and F3; F4-like and F5-like cases open",
+      "relationship": "Its F4 case is closed here in a stronger form: no printed design at all over F4 at m = 4, for any n >= 11. Its F2/F3 impossibilities, proved by moment counts that do not use the list condition, are the q = 2, 3 cases of (i), where the same kind of count runs on a shortened subcode. Its F5 case is not settled: the design exists there by (iv). Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5023 (credited): printed Lambda >= 3 at m = 3, n = 9, s = 1 exists over a field iff it is not F2",
+      "relationship": "Its F2 impossibility is the q = 2 case of (i); its F3 design at (3, 9) shows that q = 3 is a real exception to (ii). Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4590 (credited): finite-field sphere-packing obstruction for printed designs of rate (n-2m)/n",
+      "relationship": "Its limitation 'may not be tight for general (q,s,m)' is answered at s = 1: (i) and (ii) are attained and exclude cases sphere packing admits (F3, F4 at (4, 12); F5 at (5, 13)). Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5113 (credited, ours): printed s = 1 list-three designs exist iff n >= 3m over every field with |F| > C(n, 2m-1)",
+      "relationship": "Its limitation 'small finite fields stay open here' is answered by necessary field sizes |F| >= m, and |F| >= m+1 when 3 does not divide |F| >= 4. Different direction (obstruction, not construction). Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4758 (credited): exact binary m = 2, s = 1 printed threshold n <= 8",
+      "relationship": "Consistent with (i) at q = 2 (m <= 2). Its [7,3,4] simplex code is why (ii) excludes q = 2. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5253 (open, ours): printed designs with Lambda >= 3 iff 3m <= n and m(s+3) <= 2n over finite fields with q >= 2^(sn+4)",
+      "relationship": "Large fields at every s; this record is small fields at s = 1 and shows some field bound is necessary. No overlap. Not used."
+    },
+    {
+      "reference": "J. H. Griesmer, A bound for error-correcting codes, IBM J. Res. Dev. 4 (1960); M. A. de Boer, Almost MDS codes, Des. Codes Cryptogr. 9 (1996) 143-155 (its k >= 3 bound is restated as Prop. 1 in Alderson, arXiv:2504.19325)",
+      "relationship": "For codes, (i) is de Boer's almost-MDS bound d <= 2q for k >= 2 (from Griesmer; MDS codes with k >= 2 have d <= q), and (ii) is the 3 ∤ q case of de Boer's n <= 2q+k-2 for k >= 3 and q > 3, which also covers powers of 3. Cited as the source of both bounds; the Lean proof is a direct count from the pinned design property."
+    },
+    {
+      "reference": "A. Cossu (1961) and J. A. Thas, J. Combin. Theory A 19 (1975), maximal arcs; P. P. Greenough, R. Hill, Discrete Math. 125 (1994); I. Boukliev, S. Kapralov, T. Maruta, M. Fukui, IEEE Trans. Inf. Theory 43 (1997)",
+      "relationship": "The proof of (ii) passes through a maximal 3-arc in PG(2, q), whose degree must divide q; Cossu (1961) and Thas (1975) excluded degree 3 in PG(2, 9) and PG(2, 3^h). Greenough-Hill: no [12,4,8]_4 code. Boukliev et al.: [12,4,8]_5 codes exist, as used in (iv)."
+    }
+  ],
+  "research_direction": "Summit T5: small-field thresholds for subspace-design codes (printed s = 1 profile at rate (n-2m)/n, unique-decoding radius)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "A limitation scout of #5251 (2027-01-02) reduced printed s = 1 designs of rate (n-2m)/n to codes of minimum weight 2m and checked the shortening, moment and arc-parity arguments on paper, with a machine check of the [12,4,8]_5 generator's minimum weight. Classical coding and finite-geometry literature (Griesmer, de Boer, Cossu, Thas, Greenough-Hill, Boukliev et al.) was consulted; duplicate search covered every pq-theory PR state and the newest 40 PRs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/printed-small-field-obstruction.json",
+    "reproduce": "Run pnp check research/submissions/printed-small-field-obstruction.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; import ArkLib.Data.CodingTheory.ListDecodability.Bounds.SubspaceDesign at pinned ArkLib 08dd9464; no dependencies). Selected theorem PrintedSmallField.result; rendered statement 16323 B. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the Griesmer bound, de Boer's almost-MDS bounds (d <= 2q for k >= 2; n <= 2q+k-2 for k >= 3, q > 3), maximal-arc divisibility and the degree-3 results of Cossu and Thas, the nonexistence of [12,4,8]_4 codes (Greenough-Hill) and the existence of [12,4,8]_5 codes (Boukliev et al.); the printed-lane records #4590, #4758, #5023, #5113, #5251, including the weight and moment counts of #5023 and #5251. Ours: the reduction of the pinned printed s = 1 design to these column configurations by shortening, the self-contained moment and pencil-parity proof in that setting, the doubled-projective-line and [12,4,8]_5 attainment witnesses over every field of the given size, and the Lean formalization. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "Only s = 1 and rate exactly (n-2m)/n. (ii) needs q >= 4 and 3 not dividing q. q = 2 and q = 3 are real exceptions (the [7,3,4] simplex code; the F3 design of #5023 at (m, n) = (3, 9)). Powers of three from 9 on are not covered here, although de Boer's n <= 2q+k-2 (k >= 3, q > 3) covers them on paper, through Thas's 1975 exclusion of maximal 3-arcs in PG(2, 3^h). Nothing better than m <= q-1 is claimed for longer codes, and attainment is shown only at n = 2m+2 and at (m, q, n) = (4, 5, 12). The F5 case of #5251 (m = 4, n = 12) is not settled: the design itself exists there by (iv). No list-size value, no construction with a prescribed list size and no milestone are claimed. The code bounds are known (Griesmer; de Boer; maximal arcs) and are not claimed as new; the contribution is their derivation from the pinned printed-design property, the attainment witnesses, the lane consequences and the formal proof."
+}
