@@ -1,0 +1,101 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 Parallel QROM event hybrid with an attained phase minimum on every adaptive branch",
+  "claim": "PhaseCover.result compares a common adaptive QuantumComp program on two finite additive tables H and G, starting with a common substate. At a native parallel call let U and V be the two Kraus operators and M the subnormalized call input on that path. Write g(U,V) = tr(U M V†). The charge d = Re g(U,U) + Re g(V,V) - 2 |g(U,V)| is the attained minimum over unit complex z of tr((U-zV) M (U-zV)†), in ENNReal.\nFor depth j let D_H(j) be the native queryWeight of d under H, and D_G(j) the reverse charge under G. Each is at most its corresponding native parallelDisagreementWeight accumulated at j. For every measurable event of the mapped leaves, both sqrt(P_G) <= sqrt(P_H) + E and sqrt(P_H) <= sqrt(P_G) + E hold, where E = sum_j sqrt(min(D_H(j), D_G(j))).",
+  "novelty": "The phase is optimized inside the adaptive queryWeight recursion, before summing over classical histories. Two histories calling the same port can require opposite phases. A single phase per port or depth cannot in general realize this charge. The proof builds a new controlled transition at each query using the actual subnormalized input, proves both native projections, and can exchange the control labels locally. It accumulates branch distances with a square-root inequality and obtains a per-depth comparison in the original runtimes.\nGlobal phase invariance and the scalar optimization are elementary. The contribution is their local use in a native adaptive event bound, including a proved comparison to the existing disagreement charge. The minimum across two runs at a round has precedents. Here the local costs used for that comparison are different.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4719",
+      "relationship": "Takes the smaller bilateral product of raw disagreement and opposite-run hit weights at each round, with leaf tests. Here each input permits a fresh unit phase before aggregation. The resulting sum of square roots bounds native event amplitudes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4817",
+      "relationship": "Uses operator budgets for correlated advice and an attained schedule cost. Here two fixed-table runs determine the charge from actual subnormalized inputs and the phase minimum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4398",
+      "relationship": "The controlled-step branch-distance recursion separates creation, transport and cross terms. We choose a local representation for the same channel and lift its cost through the adaptive program."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3501",
+      "relationship": "Optimizes the coherent constant for the fixed oracle matrix difference. We allow scalar rephasing of a channel and compare to the fixed difference on each input."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4225",
+      "relationship": "Classifies oracle response states with phase kickback. The present bound applies to arbitrary mixed call inputs through their cross trace, with no eigenstate hypothesis."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2801",
+      "relationship": "Complex phase-oracle BBBV bounds concern a pure-state coordinate model. Here the comparison is between native parallel additive channels with dependent instruments and variable stopping."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/pull/1298",
+      "relationship": "Compares isometries using disagreement support. Our formula can vanish with full disagreement support when the two outputs agree up to a single phase on this branch."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/pull/1489",
+      "relationship": "Develops history potentials, effects and row weights. We use the ordinary pinned QuantumComp recursion and choose Kraus representatives after observing the input in the proof."
+    }
+  ],
+  "research_direction": "T1 reusable concrete comparison bounds for adaptive parallel calls in the pinned quantum random oracle model.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/Hybrid.lean#L376-L476",
+        "title": "Controlled runtime and one-call hybrid estimate",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Use the two control projections and the one-call estimate with representatives chosen for each subnormalized input. Follow the native hybrid strategy of lifting through primitive and query branches.",
+        "priority_evidence": "VCVio commit 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/QueryMass.lean#L143-L275",
+        "title": "Adaptive query weight and monotonicity",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Use queryWeight on the new nonlinear local charge in each execution. Sum inputs by classical path and compare to the original charge by monotonicity.",
+        "priority_evidence": "VCVio commit 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ParallelHybrid.lean#L86-L144",
+        "title": "Parallel additive oracle Kraus operators, disagreement and event hybrid",
+        "authors": [
+          "Alexander Hicks"
+        ],
+        "relationship": "Specialize the adaptive coupling to the native single-Kraus channels. Compare both accumulated charges directly to parallelDisagreementWeight.",
+        "priority_evidence": "VCVio commit 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/Runtime.lean#L432-L457",
+        "title": "Native event probability for quantum programs",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Recover evalDistMap on an arbitrary measurable event by choosing identity or zero terminal tests.",
+        "priority_evidence": "VCVio commit 27feb655b193341c6405d05ec4b0028284b44779."
+      }
+    ],
+    "discovery_basis": "Reviewed the research submission records, indexed titles and current open theory work for QROM hybrids, bilateral disagreement, Kraus weights, phase alignment, coherent constants and advice bounds. Read the pinned hybrid, runtime and query-weight API. Searched upstream VCVio changes on oracle comparison, adaptive history hybrids and phases. This is a bounded search and cannot exclude concurrent work."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/adaptive-phase-hybrid.json",
+    "reproduce": "Run pnp check research/submissions/adaptive-phase-hybrid.json --lean with the pinned pq-theory Policy v7 environment on Lean 4.36.0. Check PhaseCover.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x64Fd8122a56C09a6219C515d9261817D31E97Dd6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Developed with Codex. Formalized the phase minimum, local controlled transition, control exchange, two-run induction with square-root aggregation, event specialization and native cost comparison. Used the pinned library for one-step estimates, projections, subinstruments and oracle semantics. No research artifact is imported."
+  },
+  "limitations": "Finite fixed tables with a common finite additive abelian response group. A shared interpretation and initial substate are required. The phase is for an entire branch input, not separate phases on coherent components. The bound can be loose or infinite. Evaluating it can require both runs. The local minimum concerns scalar phases only. No universal improvement over bilateral product bounds, random-table average, signature security result or milestone completion is claimed."
+}
