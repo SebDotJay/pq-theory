@@ -1,0 +1,101 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 Hypergeometric coverage bounds for adaptive parallel QROM outputs and fixed-size hidden sets",
+  "claim": "Fix a reference table H on N addresses. Sample S uniformly among all r-subsets. A table G(S) agrees with H off S and may depend arbitrarily on S inside it. A common native QuantumComp program returns a finite set T and a quota k, both functions of its output leaf. The event is |S intersect T| >= k.\nLet B(d,k) be the hypergeometric tail count sum from j=k to r of choose(d,j) choose(N-d,r-j), and C=choose(N,r). HyperList.result computes the exact average reference event mass A by weighting every H leaf by B(|T|,k)/C. It also computes the exact average reference union weight D_i at every query depth i. A diagonal query row with d distinct addresses contributes its subnormalized mass times B(d,1)/C.\nFor the average event probability P under G(S), sqrt(P) <= sqrt(A) + sum_i sqrt(4 D_i). For d <= N, B(d,1) <= d B(1,1), with equality exactly when d <= 1 or r <= 1.",
+  "novelty": "This bounds a threshold on an output-dependent set for a hidden set sampled without replacement. The exact identities for both leaves and coherent query rows account for dependence between distinct addresses. Counting distinct addresses removes repeated slots. A second, strictly positive correction whenever d and r are both at least two removes the overcount from multiple distinct hits in a single row.\nThe proof partitions masks by their intersection with any finite set, establishes the strictness criterion by the discrete increments of the hit count and transports both formulas through native evalDistMap and queryWeight. It needs one reference execution for all masks. The bound remains valid with adaptive stopping and no uniform round cap. Hypergeometric counting itself is classical.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2488",
+      "relationship": "Aggregates adaptive widths round by round using a per-address incidence cap. Our reference charges use exact without-replacement hit counts on each coherent row and a leaf-dependent threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2518",
+      "relationship": "Counts distinct addresses for a single hidden input in a single call. We count r-subsets, account for overlaps even among distinct addresses, and lift the identity to every adaptive depth."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4041",
+      "relationship": "Bounds a list event for one uniformly marked address under round and point budgets. Here both the hidden set and required intersection can have size greater than one."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4906",
+      "relationship": "Uses top-list mass for a weighted prior on one mark. The present model has jointly sampled addresses and evaluates the actual output-size and quota distribution."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4155",
+      "relationship": "Two distinct guesses under an iid random table give a product guessing term. Fixed-size sampling instead gives a hypergeometric tail with a dependent support."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3675",
+      "relationship": "Proves direct-product and threshold bounds in random-function models with query budgets. Here the table is arbitrary on a uniformly chosen support of exactly r addresses and the comparison uses reference mass at each depth."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3286",
+      "relationship": "Gives an exact product law and binomial partial credit outside query support. Here the program may touch hidden addresses and the averaging law is without replacement."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/pull/1190",
+      "relationship": "Upstream parallel finding and preimage bounds provide the event-comparison setting and weighted-incidence baseline."
+    }
+  ],
+  "research_direction": "T1 reusable parallel QROM event bounds for correlated hidden sets, adaptive coverage quotas and repeated addresses.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ParallelFinding.lean#L55-L135",
+        "title": "Averaging hidden-set events and reference query mass",
+        "authors": [
+          "Alexander Hicks"
+        ],
+        "relationship": "Use the sampled-set model and adaptive root aggregation method. Here both averages are evaluated by exact counts for masks sampled without replacement.",
+        "priority_evidence": "VCVio commit 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ParallelReprogramming.lean#L100-L133",
+        "title": "Query-union projector as a diagonal row sum",
+        "authors": [
+          "Alexander Hicks"
+        ],
+        "relationship": "Use the trace identity and compute the number of masks meeting the distinct addresses of each row.",
+        "priority_evidence": "VCVio commit 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/QueryMass.lean#L267-L299",
+        "title": "Adaptive query-weight congruence and summation",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Move the sum over masks into the cost of each call in the native reference run. Positive semidefinite call inputs suffice.",
+        "priority_evidence": "VCVio commit 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ParallelHybrid.lean#L123-L147",
+        "title": "Event hybrid for parallel additive tables",
+        "authors": [
+          "Alexander Hicks"
+        ],
+        "relationship": "Apply the pinned event inequality separately for each table. Bound the Kraus difference on the union support by a direct trace calculation.",
+        "priority_evidence": "VCVio commit 27feb655b193341c6405d05ec4b0028284b44779."
+      }
+    ],
+    "discovery_basis": "Read the pinned parallel finding, support hybrid, reprogramming and query-weight interfaces. Checked current theory records, open titles, submission claims and nearby public PRs for list events, threshold coverage, hypergeometric and without-replacement laws, singleton support and adaptive round costs. Checked upstream VCVio PRs on parallel search and sampling. This bounded search cannot exclude concurrent work."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hypergeometric-list-search.json",
+    "reproduce": "Run pnp check research/submissions/hypergeometric-list-search.json --lean with the pinned pq-theory Policy v7 environment on Lean 4.36.0. Check HyperList.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x64Fd8122a56C09a6219C515d9261817D31E97Dd6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Developed with Codex. Proved the exact mask decomposition, strict overlap criterion, per-row and per-depth identities, leaf law and native averaged event bound. Derived the one-call support estimate by trace cancellation and positivity. Used VCVio for the Kraus event hybrid, root aggregation, trace projections and program semantics. No research artifact is imported."
+  },
+  "limitations": "Finite address and finite additive abelian answer spaces, a fixed reference, common initial substate and common local interpretation. S has an exact fixed size. The two identities are exact in the reference run. The event inequality can be loose or vacuous and does not assert tightness or a direct-product exponent. This does not average over iid random tables or establish security for a concrete signature scheme."
+}
