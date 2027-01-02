@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: printed subspace designs with Lambda >= 3 at rate (n-2m)/n exist iff 3m <= n and m(s+3) <= 2n, every s, over finite fields with q >= 2^(sn+4)",
+  "claim": "Sharp threshold for list size 3 of printed subspace designs at rate (n-2m)/n, at every depth s, over large finite fields, from a random code that is not an interleaving. Root PrintedRandom.result (Lean 4.36.0, pinned ArkLib 08dd9464, import ArkLib.Data.CodingTheory.ListDecodability.Bounds.SubspaceDesign as in #4358; one dependency, credited #4358), stated over CodingTheory.IsSubspaceDesign, Code.Lambda and LinearCode.alphabetRate with the printed profile tau r = s*R/(s-r+1) on 1 <= r <= s (1 outside) and radius (1-R)/2, verbatim as in #4358, #4516 and #5022.\nTheorem. For every finite field F with |F| >= 2^(sn+4) and all m, s, n >= 1 with (m, s, n) != (1, 1, 3), some C <= (Fin n -> Fin s -> F) with alphabetRate C = R = (n-2m)/n is a printed subspace design with Code.Lambda(C, (1-R)/2) >= 3 if and only if 3m <= n and m(s+3) <= 2n.\nThe 'only if' is #4358. Consumer: T5's list-size classification; over these fields #4358's necessary conditions are now exact. At (1, 1, 3) both conditions hold but no code works (a 1-dimensional length-3 code of weight >= 2 has list size <= 2 at radius 1; prose), so that point is excluded.\nProof (all formalized). (1) Blocks B1, B2, B3 of m positions in row 0: x = e0 on B1 and B2, z = -e0 on B2 and e0 on B3 (#5113's pencil). With K = s(n-2m), C = span(x, z, g_1, ..., g_{K-2}) for uniformly random g_k. (2) Moment lemma: for injective linear l : F^a -> F^L, a fixed shift D and a row set B with a + c <= |B| + 1, summing #{v : D v b + <H_b, l v> = 0 for b in B}^c over all rows H_1, ..., H_s in F^L of one position gives at most 2^c q^(sL). It counts c-tuples by rank: at most C(c, r) q^(r(a+c) - r^2) have rank r. (3) A subspace A <= C meets span(x, z) in 0, a line or the plane; the rest of A is spanned by codewords with independent random parts. For dim A = a <= s and c = s-a+1, Markov bounds Pr[prod_i |A meet ker pi_i|^c >= q^(aK+1)]. The parameter count cancels against q^(aK), leaving 2^(cn)/q for the zero part, 4 * 2^(cn)/q for the q+1 lines, and 2^(cn)/q for the plane when c(2n-3m) <= 2K; for all c <= s-1 that is m(s+3) <= 2n. Summed: failure probability <= 12 * 2^(sn)/q < 1. (4) For a good choice the encoder is injective (rate (n-2m)/n), and (s-r+1) sum_i dim(A meet ker pi_i) <= aK when dim A <= r <= s: the printed-design inequality. (5) With y = e0 on B2, the codewords x, 0 and -z lie within m of y.",
+  "novelty": "New argument: a first-moment count over all subspaces of a random completion of the pencil span{x, z}. It controls every design level r <= s at once; #5113's hyperplane avoidance controls only minimum distance, and no interleaving passes #5022's range (generalized Singleton). Subspaces meeting the pencil are counted apart: a pencil line has at most n-2m zeros (all but three at most n-3m) and the plane exactly 2n-3m, so the plane is the only place #4358's condition enters. The moment exponent c = s-a+1 is the largest with a bounded moment, and it puts the Markov threshold exactly at the printed level aK.\nNew coverage: for m, s >= 3 every n with m(s+3) <= 2n and n < (m-1)(s+1)+2, which no interleaving reaches (m = s = 10: n = 65..100); for s, m >= 2 every large finite field without an element of order m. At s = 1 this is #5113 with a worse field bound.\nClosest technique: Brakensiek-Chen-Dhar-Zhang 2025, Thm 4.1 (random linear codes over F^s are (d, (R+eps)dn)-designable, by a union bound with pivot counting of block ranks). It needs slack eps and fixes no subcode; ours has no eps at any level, paid for by q >= 2^(sn+4), and carries the pencil that Lambda >= 3 forces.\nGaps closed for finite fields with q >= 2^(sn+4), verbatim. #4358: 'Necessary only: sufficiency (Lambda>=3 when m(s+3)<=2n; m=1 kernel construction Lambda=n-2 for s<=2n-3) not formalised'. #4516: 'the general-m sufficiency (Lambda >= 3 when m(s+3) <= 2n at rate (n-2m)/n) ... remain open, as in #4358'. These were settled at s = 1 (#5017, #5113) and for n >= (m-1)(s+1)+2 over fields with an element of order m (#5022), whose limitation names the rest: 'closing it needs codes that are not interleavings'. #4590's field question is answered for these fields at every s.\nSearch 2 Jan 2027, all PR states and the newest 40: no random or non-interleaved printed design.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4358 (credited): at rate (n-2m)/n, printed-profile Lambda >= 3 forces m(s+3) <= 2n and 3m <= n",
+      "relationship": "Declared dependency: the 'only if' direction is its theorem. Its open sufficiency item is closed here over finite fields with q >= 2^(sn+4). The construction does not use it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5022 (credited): printed-profile Lambda >= 3 at every s >= 2 for n >= max(3m, (m-1)(s+1)+2), over fields with an element of order m",
+      "relationship": "Its limitation says the gap up to m(s+3) <= 2n for m, s >= 3 needs codes that are not interleavings; ours is such a code and reaches the threshold, with no root-of-unity condition but a much larger field. Ours does not cover its small fields. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5113 (credited): s = 1 printed Lambda >= 3 iff 3m <= n over every field with |F| > C(n, 2m-1)",
+      "relationship": "We reuse its pencil span{x, z} and three close codewords, written in row 0 of F^s. Its completion controls minimum distance only, which through interleaving cannot pass #5022's range for s >= 2 (generalized Singleton); ours counts all subspaces by a first moment. At s = 1 ours is weaker (larger field, no infinite fields). Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4516 (credited): m = 1 kernel code at rate (n-2)/n is a printed design with Lambda = n-2 for s <= 2n-3",
+      "relationship": "Covers m = 1 over every field, better than ours there. Its open general-m sufficiency is closed here over finite fields with q >= 2^(sn+4). Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4590 (credited): finite-field sphere-packing obstruction to printed designs of rate (n-2m)/n for m >= 2",
+      "relationship": "Shows some field bound is needed. Its open question is answered for finite fields with q >= 2^(sn+4), at every s and m; infinite fields and fields between its bound and ours stay open. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4585 (credited): the printed profile is the sharp FRS/UM profile one dimension up; list size 2 at every parameter",
+      "relationship": "Its limitation 'the general-m sufficiency stays open' is closed here over large finite fields, for Lambda >= 3. We found no FRS/UM subcode containing the pencil for s >= 3 (a paper check, not a proof), hence a random code here. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3582 (credited): subspace designs are interleaving-invariant",
+      "relationship": "The interleaving route of #5022. With generalized Singleton it caps interleavings below the threshold, which is why our code is not an interleaving. Not used."
+    },
+    {
+      "reference": "Brakensiek, Chen, Dhar, Zhang, From Random to Explicit via Subspace Designs With Applications to Local Properties and Matroids, arXiv:2510.13777 (2025), Thm 4.1 and Thms 1.10-1.11",
+      "relationship": "Thm 4.1: a random F_q-linear code in (F_q^s)^n is (d, (R+eps)dn)-subspace designable, by a union bound over the q^(kd) choices of W with pivot counting of block ranks, the same kind of count as our moment lemma. It needs slack eps and fixes no subcode. Ours has no eps at any level d <= s (paid for by q >= 2^(sn+4)) and keeps the pencil that Lambda >= 3 needs. Thms 1.10-1.11: folded RS codes reach d(k-d)/(s-d+1) for q > ns, optimal over algebraically closed fields, so the printed profile is not tight; our new content is the pencil, not the profile. Not used."
+    }
+  ],
+  "research_direction": "Summit T5: list sizes of subspace-design codes at the unique-decoding radius (printed-profile sufficiency at every depth s)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "A scout studied why #5022 and #5113 stop short of #4358's boundary, checked random pencil completions exhaustively in Python over GF(p) at (m,s,n) = (3,3,9), (4,3,12), (3,4,11), (4,3,13), all outside the interleaved range, and checked the first-moment exponents over 5940 parameter sets."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/printed-random-completion.json",
+    "reproduce": "Run pnp check research/submissions/printed-random-completion.json --lean (Policy v7, Lean 4.36.0, image open-math-pq-theory-v7@f6831fe2; import ArkLib.Data.CodingTheory.ListDecodability.Bounds.SubspaceDesign at pinned ArkLib 08dd9464; dependency pr-4358-6122ea3fbfb9-7b56fd21142b). Selected theorem PrintedRandom.result; rendered statement 13,905 B. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-4358-6122ea3fbfb9-7b56fd21142b",
+      "use": "The 'only if' direction applies B_6dfb77742742b175584c18b702a1d88f1e8424738f527f95a19495617c46ab28.Contribution.printed_list3_threshold and takes its conclusions m(s+3) <= 2n and 3m <= n; it is cited first in the root proof.",
+      "importance": "It supplies the necessity half of the iff. The construction (the 'if' direction) does not use it."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the necessity result #4358, the obstruction #4590, the interleaving results #3582 and #5022, the m = 1 code #4516 and the profile identity #4585; the pencil comes from our credited #5113; the probabilistic method and Markov's inequality are classical. Ours: the non-interleaved random completion, the moment lemma with its count of tuples by rank, the three-kind cover of subspaces, the union bound that balances at the printed profile, and the Lean formalization. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "Field bound |F| >= 2^(sn+4): exponential in sn and far above #4590's sphere-packing bound, so moderate finite fields stay open. Infinite fields are not covered (a Zariski-density argument over the same count is on paper only, not formalized); at s = 1 #5113 covers them. Not a strict extension of our credited records: at s = 1 this reproves #5113's existence with a worse field bound; at m = 1 and n >= 5 it lies inside #4516's range, which needs no field bound and gives Lambda = n-2; #5022 also covers small fields with an element of order m. The code is random (existence by counting), not explicit. The root proves Lambda >= 3, not its exact value. (m, s, n) = (1, 1, 3) is excluded; the argument there is prose. Rate exactly (n-2m)/n. Not an enrolled milestone."
+}
