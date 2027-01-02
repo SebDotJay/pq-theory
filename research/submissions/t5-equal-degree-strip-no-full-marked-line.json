@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: no full marked line in the upper half 2A>n+d of #3361's open equal-degree strip cell: at most q-1 marked-close challenges (every field, d>=1) (formal)",
+  "claim": "Proves Contribution.result (no dependencies) against pinned ArkLib@08dd9464. For every finite field F (q=|F|), injective domain ι ↪ F (n=|ι|), naturals d, A, s with 1<=d<A<=n<d+s and n+d<2A, and words f, g: if g agrees with some polynomial of degree exactly d on at least A points (ReedSolomon.polynomialAgreementSet), then at most q-1 challenges λ make f+λg agree with some degree-exactly-d polynomial on at least A points. So no line through a marked-close direction is entirely marked-close.",
+  "novelty": "Credited #3361 leaves the strip cell d<A<=n<d+s (s>=2) open, with only the 1/q upper bound. Our #4942 settles the half 2A<=n+d (value exactly 1/q, where a full marked line exists). This PR proves the structural fact that separates the other half: for n+d<2A a full marked line is impossible, so the 1/q construction cannot work there. It is the key obstacle behind the smaller value (q^2-q+1)/q^3 observed by brute force in that half. The proof is not a packing count: three agreement sets only intersect in >= 3A-2n points (which can be <= d), so it uses a locator-polynomial trichotomy on the degree-exactly-d witnesses. The g-closeness hypothesis is necessary (d=1, A=n=3: f affine, g a nonzero constant gives q challenges).",
+  "research_direction": "Summit T5 exact single-round equal-degree MCA errors (CWYZ26)",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3361",
+      "relationship": "Credited: strip-exact values; names this cell open and gives the 1/q upper bound used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4942",
+      "relationship": "Our pending PR: exact 1/q on the complementary half 2A<=n+d, where a full marked line exists."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3284",
+      "relationship": "Credited: high-agreement regime s+d<n, disjoint from the strip."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3950",
+      "relationship": "Credited: folding round equals equal-degree error (bridge); columns regime, disjoint."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3893",
+      "relationship": "Loss-one lower bound, different regime (s=1)."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Brute force over small strip cells showed no full marked line when 2A>n+d; the locator trichotomy proof was then formalised.",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-equal-degree-strip-no-full-marked-line.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-equal-degree-strip-no-full-marked-line.json against pinned ArkLib@08dd9464."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Argument and Lean formalisation by AI agents (Claude Code and teammate agents) operated by the account holder; one self-contained file."
+  },
+  "limitations": "Single row (t=1), upper half n+d<2A of #3361's open strip cell only, and only the bound N1<=q-1 under the hypothesis that g is marked-close; the exact error value in this half is not claimed here. d>=1 needed. One folding round only."
+}
