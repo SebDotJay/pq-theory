@@ -1,0 +1,101 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4 Certify QROM event probabilities from the surviving mass of an undersized compressed oracle",
+  "claim": "Run an adaptive VCVio QuantumComp on a finite additive QROM, starting from a substate of trace m. Let p be its output measure under truncatedRuntime with database capacity t, u the ordinary QROM output measure, and Δ = m − p(univ). Both measures observe the same arbitrary function of terminal leaves.\nFor every measurable event S, Survival.result bounds the absolute difference of √p(S) and √u(S) by √(max(q−t,0) Δ) whenever the client makes at most q queries per path. The capacity can be smaller than q. Only the capped run is needed to compute this error estimate.\nWithout any uniform depth cap, choose any finite cutoff n. A valid bound is √(max(n−t,0) Δ) + √rₙ, where rₙ is the capped run's incoming mass at zero-based query rank n. A finer bound replaces the first term with the sum of √dⱼ over j<n, where dⱼ is the native capped-run Kraus difference weight. The full series of √dⱼ also bounds the error.\nThe charges dⱼ vanish before rank t and sum to at most Δ, with equality when local operations are lossless. Zero charges suffice for exact replay of the observed measure and are necessary for lossless local code.",
+  "novelty": "An input supported on the size projector P has an orthogonal decomposition after the full unitary U. Its squared difference weight for PUP versus U equals the mass discarded by P. The proof establishes support through framed queries and local operations, transports this trace identity through the instrument tree and rules out any loss on the first t calls. This makes the final trace deficit an a posteriori certificate for every ideal event.\nFor clients without a uniform cap, I use stopBeforeQuery to truncate the computation before rank n as a separate step from limiting database capacity. Counting halted prefixes first as rejection and then as acceptance gives a bracket of exact width rₙ. The two hybrid directions applied to opposite endpoints require only the truncated run's rₙ. The rank profile for the stopped run is exactly the original prefix followed by zeros. No assumption of agreement between the two runtimes on those earlier calls is needed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Truncation.lean#L116-L222",
+      "relationship": "Defines the capped oracle PUP and proves exact agreement under q ≤ t. This proof certifies arbitrary smaller t and clients without a uniform query bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/Hybrid.lean#L679-L704",
+      "relationship": "The general paired-runtime hybrid supplies the square-root comparison given query weights. I identify these weights with discarded mass on the actual capped run and replace them with observable mass deficits."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2991",
+      "relationship": "Derives exact diagonal entries of the one-step Gram matrix, its trace defect and saturation conditions. My proof handles arbitrary coherent states on all reached calls and turns the aggregate loss of an adaptive execution into a bound on its output law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3398",
+      "relationship": "Develops history-triggered first-stop transfer and a uniform-key bound. Here stopping at a rank gives two event brackets whose exact width is the incoming mass. Combining both brackets uses only the capped run to pay for all unexecuted calls."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4540",
+      "relationship": "Applies Cauchy–Schwarz to a weighted history-event hybrid. I use only the ranks at or past the capacity and prove that the sum of charges and surviving output mass is bounded by the initial trace."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2273",
+      "relationship": "Prices sequences of purified measurements by commutator estimates. There is no sequence of external label measurements here. The comparison is between the actual size-capped oracle runtime and the ordinary QROM."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5231",
+      "relationship": "My earlier PR minimizes phase-sensitive batch charges between two ordinary table programs. Here the comparison involves a trace-decreasing compressed runtime, with no phase minimization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5240",
+      "relationship": "My earlier PR reconstructs output matrices from signed table weights subject to a hard marginal budget. This proof uses the physical size projection of a compressed oracle at each call and tracks its survival probability."
+    }
+  ],
+  "research_direction": "T1.4 Bound the error of a size-capped compressed oracle using only the capped execution, even for adaptive clients with no uniform query limit.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Truncation.lean#L116-L222",
+        "title": "Truncation of the compressed oracle",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Defines the capped oracle PUP and proves exact agreement under q ≤ t. This proof certifies arbitrary smaller t and clients without a uniform query bound.",
+        "priority_evidence": "Pinned VCVio revision 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/Hybrid.lean#L679-L704",
+        "title": "The square-root hybrid bound for general programs",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "The general paired-runtime hybrid supplies the square-root comparison given query weights. I identify these weights with discarded mass on the actual capped run and replace them with observable mass deficits.",
+        "priority_evidence": "Pinned VCVio revision 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2991",
+        "title": "T1.4: exact Gram-defect frontier of the VCVio truncated compressed oracle (formal)",
+        "authors": [
+          "ezmlpbarjrej"
+        ],
+        "relationship": "Derives exact diagonal entries of the one-step Gram matrix, its trace defect and saturation conditions. My proof handles arbitrary coherent states on all reached calls and turns the aggregate loss of an adaptive execution into a bound on its output law.",
+        "priority_evidence": "PQ Theory PR #2991 opened 2026-12-20T20:53:57Z, public revision 7b7490b5e31a33454d16f08e1ed6f9b8caaba83d."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3398",
+        "title": "T1.4 QROM history hybrids: first-stop transfer and a uniform-key bound from measured query ranks",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Develops history-triggered first-stop transfer and a uniform-key bound. Here stopping at a rank gives two event brackets whose exact width is the incoming mass. Combining both brackets uses only the capped run to pay for all unexecuted calls.",
+        "priority_evidence": "PQ Theory PR #3398 opened 2026-12-23T11:53:13Z, public revision 6d7b09d2a9070f31d07cc6a70c64939b9814a340."
+      }
+    ],
+    "discovery_basis": "Reviewed the PQ Theory index and open titles, public PR descriptions including #2991, #1878, #2273, #3398, #4540 and #5231, and VCVio #855. Searched public PQ Theory and VCVio PRs for truncated compressed, truncatedRuntime, survival mass and stopBeforeQuery. Inspected the pinned size, truncation, hybrid, query mass, graded runtime and stopping modules. This bounded review did not find the same adaptive terminal deficit or finite-prefix event certificate."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-truncation-survival.json",
+    "reproduce": "Run pnp check research/submissions/qrom-truncation-survival.json --lean with the pinned pq-theory Policy v7 environment on Lean 4.36.0. Check Survival.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x64Fd8122a56C09a6219C515d9261817D31E97Dd6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Developed with Codex. I proved the supported-state trace identity, rank vanishing, adaptive mass accounting, exact-replay criterion, two-sided event estimates and the one-runtime finite-prefix bound. The argument builds on the pinned VCVio projection and hybrid machinery. No research artifact is imported."
+  },
+  "limitations": "The finite additive oracle, empty initial database, ordinary single-call QROM and the specific VCVio size projector are essential to the statement. Measures are unnormalized. Observation depends on the terminal client leaf, with no access to the hidden table. Local aborts can enlarge the total deficit beyond oracle loss. The square-root series can diverge without a uniform cap, while the finite-prefix estimates still apply. The bounds can be loose or exceed one. This proves no space or time bound for an implementation and gives no assumption-free security claim for a concrete hash or signature scheme."
+}
