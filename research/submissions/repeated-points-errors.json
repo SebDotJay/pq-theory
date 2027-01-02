@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS[k] list recovery with e errors on k+1 repeated points: exactly (e+1)M(k,l) coordinates decide (char 0); (e+1)(kl+1) suffice iff l <= 4 (k >= 2)",
+  "claim": "Selected theorem RepErr.result (Lean 4.36.0, Mathlib only, no dependency; axioms propext, Classical.choice, Quot.sound). The statement mentions only Mathlib declarations; as in credited #5055, the predicate E is a bound variable fixed by the first hypothesis: E k e phi L S means that some polynomial p of degree < k misses at most e of the lists on S (p(phi x) not in L x). Setting: coordinates x of any type, each with an evaluation point phi(x) in a set T of k + 1 field elements and a list L x of at most l values, i.e. RS[k] on T with every point repeated any number of times (the pulled-back codes of credited #5121). S is minimal e-inconsistent if E fails on S but holds on S minus y for every y in S. N(c) = sum over tau in T of min(l - c_tau + 1, prod over sigma != tau of c_sigma), for integers 1 <= c_tau <= l.\n(1) Every field, all k, l, e: a minimal e-inconsistent S has |S| <= (e + 1)(l + 1) or |S| <= (e + 1) N(c) for some c.\n(2) Every field: if l <= 4, E holds on a configuration iff it holds on every subset of at most (e + 1)(k l + 1) coordinates.\n(3) If (n : F) != 0 for 0 < n < (l + 1)^(k+1): for every T of k + 1 points, every c and every finite index type with (e + 1) N(c) elements there are points in T and lists of size <= l with E on every proper subset and not on the whole set.\n(4) Characteristic 0, k >= 2: (e + 1)(k l + 1) coordinates decide every configuration iff l <= 4; for l >= 5 some (e + 1)(k l + 2) coordinates are all needed.\n(5) Characteristic 0, k >= 2, l = a^2 + a - 1: some (e + 1)(k l + 1 + (a - 1)^2) coordinates are all needed (unbounded excess).\nReading: in characteristic 0, for k, l >= 1, the number of coordinates deciding list recovery with e errors on pull-backs from k + 1 points is exactly (e + 1) M(k, l), M(k, l) = max_c N(c) (at least k l + 1 >= l + 1). RepErr.zero_errors (same bundle) states the case e = 0 with plain consistency and derives it from result.\nProof. Minimal cover: for minimal e-inconsistent S let Q_y miss at most e lists on S minus y; it misses y, so its miss set M_y contains y and has at most e + 1 elements. A least Y with the union of the M_y (y in Y) equal to S has |S| <= (e + 1)|Y|, and each y in Y has a private coordinate z_y in M_y and in no other M_y'. So Q_y misses the list at z_y and meets the list at every other z_y': a witness structure. Fibre bounds, with no inconsistency used: with fib(tau) the structure's coordinates over tau and I(tau) their common list values, |fib(tau)| + |I(tau)| <= l + 1, and if every fibre is nonempty |fib(tau)| <= prod over sigma != tau of |I(sigma)|; an empty fibre at sigma leaves at most k l < N(l at sigma, 1 elsewhere) = k l + 1. Replication: repeating each coordinate of a zero-error configuration whose coordinates are all needed e + 1 times multiplies its size by e + 1; those configurations come from a base-(l + 1) construction through Mathlib's Lagrange.coeff_eq_sum.",
+  "novelty": "New: the exact number of coordinates deciding list recovery with e errors for Reed-Solomon codes with repeated evaluation points (RS[k] pulled back from k + 1 points), with a new upper-bound argument. Credited #5055 (distinct points) shows that the fit of each one-point deletion of a minimal e-inconsistent set S misses exactly e + 1 lists, so these miss sets cover S and |S| <= (e + 1) times the number of fits; it then double counts pairs of fits agreeing at a point, which needs root counting on distinct points and fails once points repeat (fits that agree at a point of T agree on its whole fibre). New here: a least subcover by these miss sets gives each chosen fit a private coordinate, so the chosen fits form a witness structure on at least |S|/(e + 1) coordinates, and new fibre bounds hold for witness structures with no inconsistency assumed (an empty fibre, excluded by interpolation at e = 0, is bounded by k l). For general families the tolerant Helly number is bounded only through Erdos-Gallai numbers, superlinear in the Helly number (Montejano-Oliveros 2011); here errors cost exactly the factor e + 1. The answer differs in kind from #5055's l(k + e) + e + 1: (e + 1)(k l + 1) decides exactly when l <= 4 (characteristic 0, k >= 2), and the excess is unbounded. The lower bounds replicate zero-error configurations from a new base-(l + 1) construction; replication is the repeated-points case of #5055 (5)'s pull-back along an (e + 1)-to-1 map (our open #5159 pulls back along polynomial maps on distinct points). At l = 1 the number is (k + 1)(e + 1), credited #5121's value (the new content is l >= 2). The zero-error case is not on the ledger: it was filed earlier in this PR, never adjudicated, and this record replaces it. Duplicate check 2027-01-02, all PR states up to #5255: no overlap.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5031 (credited, instasamer): zero-error RS list recovery with lists of size l is decided on kl+1 points, every field and domain; kl+1 is needed over F_q, q = kl+1, and for k = 2",
+      "relationship": "The setting and the notions used here (a configuration decided by subsets of a given size; all coordinates needed), for zero errors and distinct points. On repeated points k l + 1 survives exactly for l <= 4 (the case e = 0 here). Not used: its double count fails when points repeat; no dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5055 (credited, instasamer): RS list recovery with e errors, lists of size l, is decided on l(k+e)+e+1 points, every field and domain; attained only if e+1 | k-1",
+      "relationship": "List recovery with errors on distinct points. Its proof contains the first step of our minimal cover (the fit of a one-point deletion of a minimal e-inconsistent set misses exactly e + 1 lists, its own among them); we credit it for that step. It then double counts agreeing pairs of fits, which needs distinct points; here a least subcover with private coordinates and fibre bounds replace it, and the number is (e + 1) M(k, l) instead of l(k + e) + e + 1. Its bound-predicate form of the statement is reused. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5121 (credited, instasamer): e-proximity to any linear code of dimension k is decided on (k+1)(e+1) coordinates; exact, extremals classified (iff); pulled-back RS codes attain it",
+      "relationship": "Source of the code class: RS[k] pulled back along a map to k + 1 points. Different question: e-proximity without lists. At l = 1 both give (k + 1)(e + 1). Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5148 (open, instasamer): e-proximity to a folded RS code RS[k] composed with phi is decided on 2e+2+max(0,k-c) points on long domains, c = ceil((e+1)/s) for s-to-1 folds",
+      "relationship": "The same code shape (RS composed with a many-to-one map) on long domains, for e-proximity without lists. Different question. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3387 (credited, williamscarried0-netizen): exact Johnson frontier for 2-folded Reed-Solomon list recovery, pair symbols halve pairwise term",
+      "relationship": "Folded codes, whose symbols are tuples, with a bound on the number of codewords near the lists. Here every repeated coordinate carries its own list and the question is how many coordinates decide existence with e errors. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5165 (credited, filipmm, ours): zero-error RS list recovery, k = 3, l = 2: seven points are needed iff char F = 7 (every field)",
+      "relationship": "A separate result on RS at distinct points (a field criterion at one pair). With repeated points, (e + 1) * 7 coordinates always decide at (k, l) = (3, 2) by part (2) here. Not used; no dependency."
+    },
+    {
+      "reference": "L. Montejano and D. Oliveros, Tolerance in Helly-type theorems, Discrete & Computational Geometry 45(2) (2011) 348-357",
+      "relationship": "General tolerant Helly theorem: if minimal non-intersecting subfamilies of a family have at most h members, minimal t-intolerant subfamilies have at most eta(h, t + 1) members, eta an Erdos-Gallai number (eta(h, 2) = floor((h + 2)^2 / 4)). For pulled-back RS codes the factor is exactly e + 1, because witness structures obey the zero-error bound. Not used."
+    }
+  ],
+  "research_direction": "Summit T5 list recovery of Reed-Solomon codes: exact number of coordinates deciding list recovery with e errors on repeated evaluation points",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/5055",
+        "title": "RS list recovery with e errors, lists of size l, is decided on l(k+e)+e+1 points, every field and domain",
+        "authors": [
+          "instasamer"
+        ],
+        "relationship": "Credited record on list recovery with errors at distinct points; its first step (fits miss exactly e + 1 lists) starts the minimal cover here.",
+        "priority_evidence": "Merged into pq-theory research and credited on 2027-01-01."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/5031",
+        "title": "zero-error RS list recovery with lists of size l is decided on kl+1 points, every field and domain",
+        "authors": [
+          "instasamer"
+        ],
+        "relationship": "Credited record whose limitation to distinct evaluation points is settled here for codes pulled back from k + 1 points, with e errors.",
+        "priority_evidence": "Merged into pq-theory research and credited on 2027-01-01."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/5121",
+        "title": "e-proximity to any linear code of dimension k is decided on (k+1)(e+1) coordinates",
+        "authors": [
+          "instasamer"
+        ],
+        "relationship": "Credited record that introduces pulled-back RS codes for e-proximity; here the same codes are studied for list recovery with e errors.",
+        "priority_evidence": "Merged into pq-theory research and credited on 2027-01-01."
+      }
+    ],
+    "discovery_basis": "A maths run on 2027-01-02 searched all multisets of coordinate types over F_3 and F_5 for (k, l, e) up to (3, 2, 1) (the largest minimal e-inconsistent sets found are replicated zero-error sets, of size (e + 1) times the zero-error maximum) and annealed witness structures over F_7 to F_13 with no violation of the fibre bound. Neither computation is used in the proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/repeated-points-errors.json",
+    "reproduce": "pnp check research/submissions/repeated-points-errors.json --lean with the track-pinned tools (Policy v7, Lean 4.36.0, no dependency). Selected theorem RepErr.result; Mathlib only (Mathlib.LinearAlgebra.Lagrange, Mathlib.Data.Fintype.BigOperators, Mathlib.Tactic). Axioms: propext, Classical.choice, Quot.sound. No native_decide. RepErr.zero_errors in the same bundle derives the e = 0 statement from RepErr.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the setting and the question of how many coordinates decide list recovery, with the answer k l + 1 for zero errors on distinct points (#5031, instasamer); the first steps of the error argument, that the fit of a one-point deletion of a minimal e-inconsistent set misses exactly e + 1 lists and that these miss sets cover the set, the pull-back along an (e + 1)-to-1 map that replication specializes, and the bound-predicate form of the statement (#5055, instasamer); pulled-back RS codes and the value (k + 1)(e + 1) at l = 1 (#5121, instasamer); tolerant Helly numbers in general (Montejano-Oliveros); Lagrange interpolation and Lagrange.coeff_eq_sum (Mathlib). Ours: the least-subcover reduction to witness structures, the fibre bounds for witness structures and the formula, the l <= 4 threshold, the base-(l + 1) construction, the configurations for l >= 5 and the unbounded excess, and the Lean formalization (cover, upperW, upperE, decideE, attain, replicate, lift, iff4E, excessE, result, zero_errors). Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "Exact only for codes pulled back from exactly k + 1 points (RS[k] on k + 1 points, each repeated any number of times); repeated points inside a larger set of distinct points, folded codes with tuple symbols and other linear codes of dimension k are not treated. The upper bounds (1), (2) hold over every field; attainment (3) needs (n : F) != 0 for 0 < n < (l + 1)^(k+1), and (4), (5) are stated in characteristic 0; over smaller fields only the upper bound is shown and the exact number is not determined. (4) and (5) assume k >= 2. At e = 0 the theorem is the zero-error statement for pull-backs from k + 1 points filed earlier in this PR and never adjudicated (RepErr.zero_errors restates it exactly and derives it from the main theorem). For e >= 1 the lower bounds are replications of the zero-error configurations; only the upper bound needs a new argument. At l = 1 the number (k + 1)(e + 1) is #5121's. An error is a coordinate whose list is missed; no agreement fraction, Johnson radius or list size is bounded. The statement uses a bound predicate fixed by a hypothesis (as #5055) to stay under the canonical statement size cap. Existence only: no count of the codewords meeting the lists and no algorithm. No claim about any protocol."
+}
